@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { sendWhatsAppNotification } from "@/lib/notify";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -55,6 +56,19 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
+
+  const notifyMessage = [
+    "New website contact message:",
+    `Name: ${result.data.name}`,
+    `Email: ${result.data.email}`,
+    result.data.phone ? `Phone: ${result.data.phone}` : null,
+    `Message: ${result.data.message}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  // Don't let a WhatsApp delivery failure affect the contact form's success.
+  await sendWhatsAppNotification(notifyMessage);
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }
