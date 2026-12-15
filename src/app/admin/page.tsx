@@ -6,6 +6,19 @@ import { Button } from "@/components/ui/Button";
 // Session-dependent — never instant/prerenderable (see layout.tsx).
 export const instant = false;
 
+const SECTIONS = [
+  {
+    href: "/admin/services",
+    title: "Services",
+    description: "Manage the services shown on the site.",
+  },
+  {
+    href: "/admin/testimonials",
+    title: "Testimonials",
+    description: "Manage client testimonials and ratings.",
+  },
+];
+
 export default async function AdminDashboardPage() {
   const user = await requireAdminSession();
 
@@ -15,16 +28,31 @@ export default async function AdminDashboardPage() {
       <Card className="mt-6">
         <p className="text-sm text-foreground/70">Signed in as</p>
         <p className="font-medium">{user.email}</p>
-        <p className="mt-4 text-sm text-foreground/50">
-          Content management (services, testimonials, clients, site settings,
-          contact messages) will be added here in upcoming steps.
-        </p>
         <form action={signOut} className="mt-6">
           <Button type="submit" variant="outline">
             Sign out
           </Button>
         </form>
       </Card>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        {SECTIONS.map((section) => (
+          <Card key={section.href}>
+            <h2 className="font-semibold">{section.title}</h2>
+            <p className="mt-1 text-sm text-foreground/70">{section.description}</p>
+            <div className="mt-4">
+              <Button href={section.href} variant="secondary" size="sm">
+                Manage
+              </Button>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <p className="mt-8 text-sm text-foreground/50">
+        Clients/portfolio, site settings, and contact messages will be added
+        here in upcoming steps.
+      </p>
     </div>
   );
 }
