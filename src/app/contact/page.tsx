@@ -4,8 +4,8 @@ import { ContactForm } from "@/components/content/ContactForm";
 import { getSiteSettings } from "@/lib/site-settings";
 
 export const metadata = {
-  title: "Contact Us — DigitalKrobar",
-  description: "Get in touch with DigitalKrobar about your next project.",
+  title: "Contact Us — Asan Digital Karobar",
+  description: "Get in touch with Asan Digital Karobar about your next project.",
 };
 
 export default async function ContactPage() {

@@ -4,8 +4,8 @@ import { ServiceCard } from "@/components/content/ServiceCard";
 import { getServices } from "@/lib/content";
 
 export const metadata = {
-  title: "Services — DigitalKrobar",
-  description: "Explore the software and digital services DigitalKrobar offers.",
+  title: "Services — Asan Digital Karobar",
+  description: "Explore the software and digital services Asan Digital Karobar offers.",
 };
 
 export default async function ServicesPage() {

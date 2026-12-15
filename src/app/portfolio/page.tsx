@@ -4,8 +4,8 @@ import { PortfolioGrid } from "@/components/content/PortfolioGrid";
 import { getClients } from "@/lib/content";
 
 export const metadata = {
-  title: "Portfolio — DigitalKrobar",
-  description: "See the clients and projects DigitalKrobar has delivered.",
+  title: "Portfolio — Asan Digital Karobar",
+  description: "See the clients and projects Asan Digital Karobar has delivered.",
 };
 
 export default async function PortfolioPage() {

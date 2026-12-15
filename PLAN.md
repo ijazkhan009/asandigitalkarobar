@@ -1,6 +1,6 @@
-# DigitalKrobar — Company Website: Project Plan
+# Asan Digital Karobar — Company Website: Project Plan
 
-Company: DigitalKrobar (digitalkrobar.com — not yet purchased)
+Company: Asan Digital Karobar (asandigitalkarobar.com — not yet purchased)
 Goal: a modern, dynamic, fast company website with a database-backed admin panel.
 
 ## Stack
@@ -12,7 +12,7 @@ Goal: a modern, dynamic, fast company website with a database-backed admin panel
 | Database | Supabase (Postgres) | Free tier, real DB you own, built-in Auth for the admin login |
 | Hosting (frontend+backend) | Vercel (free `*.vercel.app` subdomain for now) | Free tier, pairs natively with Next.js, auto HTTPS |
 | WhatsApp notifications | CallMeBot (free API) | $0 cost; unofficial/community service — fine to start, can swap to Twilio later if it becomes unreliable |
-| Domain | Deferred — using the free Vercel subdomain until digitalkrobar.com is purchased | No cost today; pointing a real domain at the same project later takes minutes, no rebuild |
+| Domain | Deferred — using the free Vercel subdomain until asandigitalkarobar.com is purchased | No cost today; pointing a real domain at the same project later takes minutes, no rebuild |
 
 ## Data model (Supabase tables)
 
@@ -68,9 +68,9 @@ Goal: a modern, dynamic, fast company website with a database-backed admin panel
 
 1. **Production Supabase** — create the production project (free tier), run the schema migration, record production keys securely.
 2. **Push to GitHub + connect Vercel** — create the repo, connect it to a new Vercel project (free tier), set production environment variables (Supabase URL/key, CallMeBot config) in Vercel's dashboard.
-3. **Launch on the free subdomain** — confirm the site is live at `digitalkrobar.vercel.app` (or similar), HTTPS automatic, no cost.
+3. **Launch on the free subdomain** — confirm the site is live at `asandigitalkarobar.vercel.app` (or similar), HTTPS automatic, no cost.
 4. **Go-live smoke test** — verify every public page loads live data, submit a real test contact message end-to-end (confirm the WhatsApp message arrives AND it appears in the admin inbox), confirm admin login + CRUD all work in production.
-5. **(Later, optional)** — once you're ready to buy digitalkrobar.com, add it in Vercel's project settings and update DNS at the registrar — a few minutes' work, no rebuild needed, can be done anytime after launch.
+5. **(Later, optional)** — once you're ready to buy asandigitalkarobar.com, add it in Vercel's project settings and update DNS at the registrar — a few minutes' work, no rebuild needed, can be done anytime after launch.
 
 ---
 

@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DigitalKrobar — Software & Digital Solutions",
+  title: "Asan Digital Karobar — Software & Digital Solutions",
   description:
-    "DigitalKrobar builds modern software, websites, and digital products for growing businesses.",
+    "Asan Digital Karobar builds modern software, websites, and digital products for growing businesses.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

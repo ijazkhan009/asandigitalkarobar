@@ -1,4 +1,4 @@
--- DigitalKrobar website — initial schema
+-- Asan Digital Karobar website — initial schema
 -- Run this once in the Supabase project's SQL Editor (Dashboard → SQL Editor → New query → paste → Run).
 
 create extension if not exists "pgcrypto";
