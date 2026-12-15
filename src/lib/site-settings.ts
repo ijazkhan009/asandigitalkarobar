@@ -1,4 +1,5 @@
-import { createClient } from "@/lib/supabase/server";
+import { cacheLife, cacheTag } from "next/cache";
+import { createPublicClient } from "@/lib/supabase/public";
 
 export type SiteSettings = {
   about_text: string | null;
@@ -25,12 +26,16 @@ const DEFAULT_SETTINGS: SiteSettings = {
 // Falls back to defaults (instead of throwing) when Supabase isn't configured
 // yet or the request fails, so the site still renders during setup.
 export async function getSiteSettings(): Promise<SiteSettings> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("site_settings");
+
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     return DEFAULT_SETTINGS;
   }
 
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("site_settings")
       .select(
