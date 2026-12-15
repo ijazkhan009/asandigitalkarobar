@@ -17,6 +17,16 @@ const SECTIONS = [
     title: "Testimonials",
     description: "Manage client testimonials and ratings.",
   },
+  {
+    href: "/admin/clients",
+    title: "Clients & Projects",
+    description: "Manage the clients and projects shown on the portfolio.",
+  },
+  {
+    href: "/admin/settings",
+    title: "Site Settings",
+    description: "Edit the about text, contact info, and social links.",
+  },
 ];
 
 export default async function AdminDashboardPage() {
@@ -50,8 +60,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       <p className="mt-8 text-sm text-foreground/50">
-        Clients/portfolio, site settings, and contact messages will be added
-        here in upcoming steps.
+        Contact messages will be added here in an upcoming step.
       </p>
     </div>
   );
