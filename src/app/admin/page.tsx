@@ -27,6 +27,11 @@ const SECTIONS = [
     title: "Site Settings",
     description: "Edit the about text, contact info, and social links.",
   },
+  {
+    href: "/admin/messages",
+    title: "Contact Messages",
+    description: "Read and manage messages submitted from the Contact Us form.",
+  },
 ];
 
 export default async function AdminDashboardPage() {
@@ -58,10 +63,6 @@ export default async function AdminDashboardPage() {
           </Card>
         ))}
       </div>
-
-      <p className="mt-8 text-sm text-foreground/50">
-        Contact messages will be added here in an upcoming step.
-      </p>
     </div>
   );
 }
