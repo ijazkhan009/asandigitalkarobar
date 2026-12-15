@@ -108,3 +108,15 @@ create policy "admin update contact_messages" on contact_messages
   for update using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
 create policy "admin delete contact_messages" on contact_messages
   for delete using (auth.role() = 'authenticated');
+
+-- ───────────────────────── Grants ─────────────────────────
+-- RLS policies above only take effect once the underlying Postgres role has
+-- base table privileges. Grant broadly here; RLS is what actually restricts
+-- row-level access.
+
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on services to anon, authenticated, service_role;
+grant select, insert, update, delete on testimonials to anon, authenticated, service_role;
+grant select, insert, update, delete on clients to anon, authenticated, service_role;
+grant select, insert, update, delete on site_settings to anon, authenticated, service_role;
+grant select, insert, update, delete on contact_messages to anon, authenticated, service_role;
