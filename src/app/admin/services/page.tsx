@@ -12,7 +12,7 @@ export default async function AdminServicesPage() {
   const supabase = await createClient();
   const { data: services, error } = await supabase
     .from("services")
-    .select("id, title, description, display_order, is_active")
+    .select("id, title, description, icon_url, display_order, is_active")
     .order("display_order", { ascending: true });
 
   return (
@@ -50,6 +50,17 @@ export default async function AdminServicesPage() {
               className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
             />
           </div>
+          <div>
+            <label htmlFor="icon_url" className="block text-sm font-medium">
+              Image URL <span className="font-normal text-foreground/50">(optional)</span>
+            </label>
+            <input
+              id="icon_url"
+              name="icon_url"
+              placeholder="e.g. /images/services/web-development.svg"
+              className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+            />
+          </div>
           <div className="flex items-end gap-4">
             <div>
               <label htmlFor="display_order" className="block text-sm font-medium">
@@ -80,21 +91,33 @@ export default async function AdminServicesPage() {
         {services?.map((service) => (
           <Card key={service.id}>
             <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-semibold">
-                  {service.title}{" "}
-                  {!service.is_active && (
-                    <span className="ml-2 rounded-full bg-surface-muted px-2 py-0.5 text-xs font-normal text-foreground/50">
-                      inactive
-                    </span>
-                  )}
-                </p>
-                <p className="mt-1 text-sm text-foreground/70">
-                  {service.description}
-                </p>
-                <p className="mt-1 text-xs text-foreground/40">
-                  Order: {service.display_order}
-                </p>
+              <div className="flex gap-3">
+                {service.icon_url && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={service.icon_url}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 shrink-0 rounded-lg"
+                  />
+                )}
+                <div>
+                  <p className="font-semibold">
+                    {service.title}{" "}
+                    {!service.is_active && (
+                      <span className="ml-2 rounded-full bg-surface-muted px-2 py-0.5 text-xs font-normal text-foreground/50">
+                        inactive
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-1 text-sm text-foreground/70">
+                    {service.description}
+                  </p>
+                  <p className="mt-1 text-xs text-foreground/40">
+                    Order: {service.display_order}
+                  </p>
+                </div>
               </div>
               <div className="flex shrink-0 gap-2">
                 <Button href={`/admin/services/${service.id}`} variant="outline" size="sm">

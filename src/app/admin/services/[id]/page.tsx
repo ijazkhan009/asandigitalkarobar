@@ -18,7 +18,7 @@ export default async function EditServicePage({
   const supabase = await createClient();
   const { data: service } = await supabase
     .from("services")
-    .select("id, title, description, display_order, is_active")
+    .select("id, title, description, icon_url, display_order, is_active")
     .eq("id", id)
     .single();
 
@@ -57,6 +57,18 @@ export default async function EditServicePage({
               required
               rows={3}
               defaultValue={service.description}
+              className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label htmlFor="icon_url" className="block text-sm font-medium">
+              Image URL <span className="font-normal text-foreground/50">(optional)</span>
+            </label>
+            <input
+              id="icon_url"
+              name="icon_url"
+              defaultValue={service.icon_url ?? ""}
+              placeholder="e.g. /images/services/web-development.svg"
               className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
             />
           </div>

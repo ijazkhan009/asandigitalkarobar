@@ -16,6 +16,7 @@ export async function createService(formData: FormData) {
 
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
+  const iconUrl = String(formData.get("icon_url") ?? "").trim();
   const displayOrder = Number(formData.get("display_order") ?? 0);
   const isActive = formData.get("is_active") === "on";
 
@@ -26,6 +27,7 @@ export async function createService(formData: FormData) {
   const { error } = await supabase.from("services").insert({
     title,
     description,
+    icon_url: iconUrl || null,
     display_order: displayOrder,
     is_active: isActive,
   });
@@ -41,6 +43,7 @@ export async function updateService(id: string, formData: FormData) {
 
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
+  const iconUrl = String(formData.get("icon_url") ?? "").trim();
   const displayOrder = Number(formData.get("display_order") ?? 0);
   const isActive = formData.get("is_active") === "on";
 
@@ -53,6 +56,7 @@ export async function updateService(id: string, formData: FormData) {
     .update({
       title,
       description,
+      icon_url: iconUrl || null,
       display_order: displayOrder,
       is_active: isActive,
       updated_at: new Date().toISOString(),
