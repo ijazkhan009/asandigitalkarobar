@@ -21,7 +21,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo.svg" alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
-          Asan Digital <span className="text-brand-600">Karobar</span>
+          Buiz<span className="text-brand-600">Boats</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">

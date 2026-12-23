@@ -20,7 +20,7 @@ export default async function Home() {
           Software that moves your business forward
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-foreground/70">
-          Asan Digital Karobar builds modern websites, software, and digital products
+          BuizBoats builds modern websites, software, and digital products
           for growing businesses — fast to launch, built to last.
         </p>
         <div className="mt-8 flex justify-center gap-3">

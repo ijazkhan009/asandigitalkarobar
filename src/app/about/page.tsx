@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { getSiteSettings } from "@/lib/site-settings";
 
 const FALLBACK_ABOUT =
-  "Asan Digital Karobar is a software company that partners with growing businesses to build modern, reliable digital products — from marketing websites to full-stack applications. We focus on fast delivery, clean engineering, and solutions that scale with you.";
+  "BuizBoats is a software company that partners with growing businesses to build modern, reliable digital products — from marketing websites to full-stack applications. We focus on fast delivery, clean engineering, and solutions that scale with you.";
 
 const VALUES = [
   {
@@ -22,9 +22,9 @@ const VALUES = [
 ];
 
 export const metadata = {
-  title: "About — Asan Digital Karobar",
+  title: "About — BuizBoats",
   description:
-    "Learn about Asan Digital Karobar, a software company building modern digital products.",
+    "Learn about BuizBoats, a software company building modern digital products.",
 };
 
 export default async function AboutPage() {
@@ -36,7 +36,7 @@ export default async function AboutPage() {
     <>
       <Section className="text-center">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          About Asan Digital Karobar
+          About BuizBoats
         </h1>
         <div className="mx-auto mt-6 max-w-2xl space-y-4 text-left text-lg text-foreground/70">
           {paragraphs.map((paragraph, i) => (

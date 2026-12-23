@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const TITLE = "Asan Digital Karobar — Software & Digital Solutions";
+const TITLE = "BuizBoats — Software & Digital Solutions";
 const DESCRIPTION =
-  "Asan Digital Karobar builds modern software, websites, and digital products for growing businesses.";
+  "BuizBoats builds modern software, websites, and digital products for growing businesses.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: SITE_URL,
-    siteName: "Asan Digital Karobar",
+    siteName: "BuizBoats",
     type: "website",
   },
   twitter: {

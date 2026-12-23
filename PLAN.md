@@ -1,6 +1,6 @@
-# Asan Digital Karobar — Company Website: Project Plan
+# BuizBoats — Company Website: Project Plan
 
-Company: Asan Digital Karobar (asandigitalkarobar.com — not yet purchased)
+Company: BuizBoats (asandigitalkarobar.com — not yet purchased)
 Goal: a modern, dynamic, fast company website with a database-backed admin panel.
 
 ## Stack

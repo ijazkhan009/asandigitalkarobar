@@ -4,8 +4,8 @@ import { TestimonialCard } from "@/components/content/TestimonialCard";
 import { getTestimonials } from "@/lib/content";
 
 export const metadata = {
-  title: "Testimonials — Asan Digital Karobar",
-  description: "What clients say about working with Asan Digital Karobar.",
+  title: "Testimonials — BuizBoats",
+  description: "What clients say about working with BuizBoats.",
 };
 
 export default async function TestimonialsPage() {

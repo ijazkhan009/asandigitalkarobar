@@ -59,7 +59,7 @@ export async function Footer() {
     <footer className="border-t border-border bg-surface-muted">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
         <p className="text-sm text-foreground/70">
-          © {year} Asan Digital Karobar. All rights reserved.
+          © {year} BuizBoats. All rights reserved.
         </p>
 
         {socialLinks.length > 0 && (
